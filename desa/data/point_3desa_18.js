@@ -1,0 +1,1 @@
+var json_point_3desa_18 = {"type":"FeatureCollection","name":"point_3desa_18","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[]}

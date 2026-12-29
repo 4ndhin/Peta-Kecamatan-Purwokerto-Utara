@@ -1,0 +1,49 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peta</title>
+<link rel="stylesheet" href="css/leaflet.css"><style>html,body,#m{height:100%;margin:0;font-family:"Segoe UI",sans-serif}.lbl{background:none;border:0;box-shadow:none;font-weight:700;color:#10254f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.ket{background:#fff;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.7}.ket i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}</style></head><body><div id="m"></div>
+<script src="js/leaflet.js"></script>
+<script src="data/RW_0.js"></script>
+<script src="data/RT_1.js"></script>
+<script src="data/Sawah_2.js"></script>
+<script src="data/Makam_3.js"></script>
+<script src="data/rumah_4desa_19.js"></script>
+<script src="data/Sungai_13.js"></script>
+<script src="data/JalanKabupaten_5.js"></script>
+<script src="data/JalanDesa_6.js"></script>
+<script src="data/Gang_17.js"></script>
+<script src="data/Shop_14.js"></script>
+<script src="data/TempatIbadah_9.js"></script>
+<script src="data/Kesehatan_15.js"></script>
+<script src="data/Pemerintahan_11.js"></script>
+<script src="data/Pendidikan_8.js"></script>
+<script src="data/Penginapan_12.js"></script>
+<script src="data/FoodDrink_16.js"></script>
+<script>
+var m=L.map('m',{preferCanvas:true,maxZoom:20});
+var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:18,attribution:'Esri'}),
+jln=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Esri'}).addTo(m);
+var warnaDesa={Sumampir:'#7fb3f5',Bancarkembar:'#c9a7eb',Purwanegara:'#f5b0a1',Bobosan:'#a8dca0'};
+var list=[["DesaSumampir", null, "Batas wilayah", 0, 0], ["RW", "json_RW_0", "RW", 14, 0], ["RT", "json_RT_1", "RW", 14, 0], ["Sawah", "json_Sawah_2", "Sawah", 0, 0], ["Makam", "json_Makam_3", "Makam", 14, 0], ["rumah_4desa", "json_rumah_4desa_19", "Bangunan", 16, 0], ["Sungai", "json_Sungai_13", "Sungai", 0, 0], ["JalanKabupaten", "json_JalanKabupaten_5", "Jalan", 0, 1], ["JalanDesa", "json_JalanDesa_6", "Jalan", 14, 0], ["Gang", "json_Gang_17", "Jalan", 14, 0], ["Shop", "json_Shop_14", "Fasilitas", 16, "#0c8599"], ["TempatIbadah", "json_TempatIbadah_9", "Fasilitas", 16, "#2f9e44"], ["Kesehatan", "json_Kesehatan_15", "Fasilitas", 16, "#e03131"], ["Pemerintahan", "json_Pemerintahan_11", "Fasilitas", 16, "#7048e8"], ["Pendidikan", "json_Pendidikan_8", "Fasilitas", 16, "#1971c2"], ["Penginapan", "json_Penginapan_12", "Fasilitas", 16, "#d6336c"], ["FoodDrink", "json_FoodDrink_16", "Fasilitas", 16, "#f08c00"]],G={},urut=[],batas=L.featureGroup();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+list.forEach(function(it){var data=it[1]?window[it[1]]:{type:'Feature',properties:{NAMOBJ:'Sumampir'},geometry:{"type": "Polygon", "coordinates": [[[109.23786700000001, -7.393165999999908], [109.23882600000005, -7.3939549999999095], [109.23928200000003, -7.394086999999995], [109.23961900000002, -7.394175999999987], [109.24019299999999, -7.394502999999954], [109.24050700000004, -7.394805999999978], [109.2407900000001, -7.3952219999999365], [109.2411260010001, -7.39551199999995], [109.24145800100004, -7.395802999999958], [109.24167799900003, -7.395960999999975], [109.24170099900007, -7.395988999999894], [109.24206900000006, -7.396329999999953], [109.24258200000004, -7.397006000000019], [109.24279300000009, -7.397207999999946], [109.2429950000001, -7.397304999999978], [109.24358000000011, -7.3975349999999125], [109.24495200000003, -7.397496999999966], [109.2449549990001, -7.397986999999919], [109.24495699900008, -7.39805000099998], [109.24499200000005, -7.399026000999999], [109.24508400000012, -7.400221999999925], [109.24509100000007, -7.400318999999957], [109.24512800000011, -7.400803000999947], [109.24515600000004, -7.401538999999914], [109.24516400000007, -7.401731999999985], [109.24520900000006, -7.402199999999894], [109.24521100000005, -7.402710999999986], [109.24521200000005, -7.402777998999934], [109.2452180000001, -7.40355799999999], [109.24523900000005, -7.404038999999997], [109.2443699990001, -7.404096000000006], [109.24368300100011, -7.403439999999907], [109.24241799900007, -7.403615999999904], [109.24145400000006, -7.403791999999989], [109.2414200010001, -7.405959999999958], [109.24129500000005, -7.406952999999962], [109.24088300000007, -7.407087999999941], [109.24002300000005, -7.4070849999999595], [109.23847899900002, -7.406856999999924], [109.2381010000001, -7.407025998999963], [109.23781200100008, -7.407020000999999], [109.23749100000008, -7.407059999999934], [109.23743500000006, -7.406726999999915], [109.23745000000005, -7.40667899999994], [109.23741100000002, -7.4062959999999585], [109.23744100000002, -7.406015999999973], [109.2374730000001, -7.40565599999994], [109.23740699900006, -7.405286999999962], [109.23737400000007, -7.40500799999997], [109.23744700000007, -7.40430000000001], [109.2374730000001, -7.403829999999935], [109.23748899900009, -7.403612998999922], [109.23666800000011, -7.403645000999994], [109.23615500000002, -7.402884999999994], [109.23597800100003, -7.402655000999971], [109.23589800000008, -7.402552999999969], [109.23579600000008, -7.402421998999966], [109.23570900000007, -7.402308999999942], [109.23561000100005, -7.402145999999956], [109.23556800000004, -7.402002999999937], [109.23552700000002, -7.401864999999887], [109.23544500000007, -7.401583998999996], [109.23537000000009, -7.401332999999923], [109.23534600000005, -7.4012500009998945], [109.23526099900003, -7.401103999999982], [109.2351200000001, -7.400908999999924], [109.23492100000006, -7.4006349999999905], [109.23481600000008, -7.400487000999913], [109.23470800000011, -7.4003359999999425], [109.23461300100007, -7.400200999999964], [109.23454199900006, -7.4001019989999435], [109.23440300000001, -7.399891999999976], [109.23432200100007, -7.399611000999908], [109.234272, -7.399437000999988], [109.23423600000005, -7.399312000999949], [109.23414800000005, -7.39831299999998], [109.23445800000003, -7.398426000000004], [109.23504100000004, -7.398637999999959], [109.23509500000007, -7.398268999999981], [109.23512100000009, -7.39814099999996], [109.23523300000004, -7.39758899999994], [109.23546400000005, -7.396739999999948], [109.2355580000001, -7.396394999999913], [109.23555100000006, -7.39601699999999], [109.23547499900008, -7.395660999999933], [109.23538600000008, -7.395258999999978], [109.23536900000009, -7.395107999999919], [109.235325, -7.394693999999948], [109.23527500100005, -7.394396999999977], [109.23522699900006, -7.394091999999965], [109.23519700000007, -7.393903999999953], [109.235149, -7.393283999999902], [109.23520900000008, -7.393201999999956], [109.23535999900005, -7.3931649999999145], [109.23588499900006, -7.393080000999898], [109.23584709300003, -7.392917541999957], [109.23584300000006, -7.392899999999926], [109.2363900280001, -7.392971893000013], [109.23786700000001, -7.393165999999908]]]}},g=it[2],z=it[3];
+var lay=L.geoJSON(data,{style:function(f){var p=f.properties;
+if(g=='Batas wilayah')return{color:'#1d3f8f',weight:2,fillColor:warnaDesa[p.NAMOBJ]||'#ddd',fillOpacity:.3};
+if(g=='RW')return{color:'#fff',weight:1.5,fillColor:'hsl('+((p.id||p.fid||1)*47%360)+',65%,65%)',fillOpacity:.35};
+if(g=='Sawah')return{color:'#4c9a4c',weight:1,fillColor:'#9bd68b',fillOpacity:.6};
+if(g=='Makam')return{color:'#6b4c8a',weight:1,fillColor:'#a98fc4',fillOpacity:.7};
+if(g=='Bangunan')return{stroke:false,fillColor:'#8b7d72',fillOpacity:.75};
+if(g=='Sungai')return{color:'#2f8fe0',weight:3};
+return{color:it[4]?'#e8871e':'#fff',weight:it[4]?4:2.2}},
+pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:5,color:'#fff',weight:1.5,fillColor:it[4],fillOpacity:1})},
+onEachFeature:function(f,l){var p=f.properties,n=p.Nama||p.NAMOBJ||p.name||p['names.primary'];
+if(n)l.bindPopup('<b>'+esc(n)+'</b><br>'+g);
+if(g=='Batas wilayah'&&p.NAMOBJ)l.bindTooltip(p.NAMOBJ,{permanent:true,direction:'center',className:'lbl'})}});
+if(g=='Batas wilayah')batas.addLayer(lay);
+if(!G[g])G[g]=L.layerGroup();urut.push([lay,G[g],z])});
+var ctl={};Object.keys(G).forEach(function(k){ctl[k]=G[k];G[k].addTo(m)});
+function gambar(){var z=m.getZoom();urut.forEach(function(u){u[1].removeLayer(u[0])});urut.forEach(function(u){if(z>=u[2])u[1].addLayer(u[0])})}
+function ulang(){Object.keys(G).forEach(function(k){if(m.hasLayer(G[k]))G[k].eachLayer(function(l){l.eachLayer(function(x){x.bringToFront()})})})}
+m.on('zoomend overlayadd',function(){gambar();ulang()});
+m.fitBounds(batas.getBounds());gambar();ulang();
+L.control.layers({'Peta jalan':jln,'Satelit':sat},ctl).addTo(m);L.control.scale({imperial:false}).addTo(m);
+var k=L.control({position:'bottomright'});k.onAdd=function(){var d=L.DomUtil.create('div','ket');d.innerHTML='<i style="background:#9bd68b"></i>Sawah<br><i style="background:#2f8fe0"></i>Sungai<br><i style="background:#e8871e"></i>Jalan kabupaten<br><i style="background:#8b7d72"></i>Bangunan (zoom dekat)<br>Zoom dekat untuk melihat titik';return d};k.addTo(m);
+</script></body></html>
